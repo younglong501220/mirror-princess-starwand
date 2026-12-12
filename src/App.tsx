@@ -222,7 +222,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center justify-between p-2 sm:p-4 select-none">
-      {/* Top Header / Hyrule Banner */}
+      {/* Top Header / Dawndew Banner */}
       <header className="w-full max-w-[800px] mb-2 flex flex-col gap-1.5">
         <div className="flex items-center justify-between gap-2 border-b border-amber-500/30 pb-2">
           {/* Logo & Title */}
@@ -231,11 +231,11 @@ export default function App() {
               <Sparkles className="w-4 h-4" />
             </div>
             <div>
-              <h1 className="text-base sm:text-lg font-bold font-zelda text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-500 tracking-wider">
-                薩爾達傳說：智慧的再現
+              <h1 className="text-base sm:text-lg font-bold font-aria text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-500 tracking-wider">
+                映影公主：星杖物語
               </h1>
               <span className="text-[11px] text-slate-400 font-mono tracking-tight block">
-                Zelda: Echoes of Wisdom · 托力之杖強化版
+                Aria: Starwand Tale · 星杖強化版
               </span>
             </div>
           </div>
@@ -247,7 +247,7 @@ export default function App() {
               className="px-2.5 py-1 rounded-lg bg-sky-950/80 hover:bg-sky-900 border border-sky-400/50 text-sky-200 text-xs font-bold flex items-center gap-1 transition-all cursor-pointer shadow-sm active:scale-95"
             >
               <Crown className="w-3.5 h-3.5 text-amber-400" />
-              <span>托力祭壇</span>
+              <span>露米祭壇</span>
             </button>
 
             <button

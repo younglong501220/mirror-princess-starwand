@@ -14,8 +14,8 @@ export const ECHO_CATALOG: EchoItem[] = [
     solid: true,
     canPress: true,
     category: 'object',
-    description: '海拉魯常見的堅固木箱。可壓住機關或阻擋敵方攻擊。',
-    flavorText: '「擺在地上能夠作為立足點或掩體，是托力之杖最基礎的複製物。」'
+    description: '晨露王國常見的堅固木箱。可壓住機關或阻擋敵方攻擊。',
+    flavorText: '「擺在地上能夠作為立足點或掩體，是星杖最基礎的複製物。」'
   },
   {
     id: 'bed',
@@ -34,8 +34,8 @@ export const ECHO_CATALOG: EchoItem[] = [
   },
   {
     id: 'zol',
-    name: '卓爾史萊姆',
-    subname: 'Zol Slime',
+    name: '暗沼史萊姆',
+    subname: 'Slime Slime',
     icon: '💧',
     cost: 1,
     w: 26,
@@ -49,9 +49,9 @@ export const ECHO_CATALOG: EchoItem[] = [
     flavorText: '「果凍般的黏液魔物，雖然個別力量微弱，但跳躍突擊相當擾人。」'
   },
   {
-    id: 'moblin',
-    name: '標槍莫布林',
-    subname: 'Spear Moblin',
+    id: 'boarguard',
+    name: '標槍野豬兵',
+    subname: 'Spear Boarguard',
     icon: '🐗',
     cost: 2,
     w: 34,
@@ -76,7 +76,7 @@ export const ECHO_CATALOG: EchoItem[] = [
     solid: false,
     category: 'utility',
     description: '散發濃郁肉香的美味料理。會吸引魔物的注意力！',
-    flavorText: '「任何魔物在香氣撲鼻的烤肉面前，都會暫時忘記追捕薩爾達。」'
+    flavorText: '「任何魔物在香氣撲鼻的烤肉面前，都會暫時忘記追捕艾莉亞。」'
   },
   {
     id: 'boulder',
@@ -103,7 +103,7 @@ export const ECHO_CATALOG: EchoItem[] = [
     solid: false,
     category: 'utility',
     description: '週期性朝前方噴出強勁風力，能吹退靠近的魔物。',
-    flavorText: '「海拉魯原野上的神奇植物，一口氣能吹飛輕型敵人。」'
+    flavorText: '「晨露王國原野上的神奇植物，一口氣能吹飛輕型敵人。」'
   },
   {
     id: 'bomb_flower',
@@ -117,7 +117,7 @@ export const ECHO_CATALOG: EchoItem[] = [
     canPress: true,
     isBomb: true,
     category: 'utility',
-    description: '生長於海拉魯的野生火藥植物。除了倒數自動引爆，更可直接用長矛、劍氣或斬擊打擊立刻觸發，粉碎裂痕石壁並殲滅大批魔物！',
+    description: '生長於晨露王國的野生火藥植物。除了倒數自動引爆，更可直接用長矛、劍氣或斬擊打擊立刻觸發，粉碎裂痕石壁並殲滅大批魔物！',
     flavorText: '「引信滋滋作響，受到任何武器打擊或衝擊便會引爆，是爆破障礙與聚集群怪的核心武器。」'
   },
   {
@@ -132,7 +132,7 @@ export const ECHO_CATALOG: EchoItem[] = [
     bridge: true,
     isPlatform: true,
     category: 'object',
-    description: '古代席卡科技浮板。召喚後會左右巡航移動，穩固乘載薩爾達與召喚物橫跨寬廣裂縫！',
+    description: '古代席卡科技浮板。召喚後會左右巡航移動，穩固乘載艾莉亞與召喚物橫跨寬廣裂縫！',
     flavorText: '「平穩滑行的浮空基座，站在上面即可乘風跨越無底深淵。」'
   },
   {
@@ -148,7 +148,7 @@ export const ECHO_CATALOG: EchoItem[] = [
     isTorch: true,
     category: 'object',
     description: '燃燒著明亮烈火的石燭台。能立刻引爆碰觸的炸彈花，並提供照明。',
-    flavorText: '「永不熄滅的海拉魯聖火，是戰術連鎖引爆的絕佳契機。」'
+    flavorText: '「永不熄滅的晨露王國聖火，是戰術連鎖引爆的絕佳契機。」'
   },
   {
     id: 'cracked_rock_block',
@@ -163,7 +163,7 @@ export const ECHO_CATALOG: EchoItem[] = [
     isCrackedRock: true,
     category: 'object',
     description: '堅固但帶有裂痕的石塊壁。可隨處築起防線阻擋敵軍衝撞，亦可用炸彈花或斬擊擊碎開闢通路！',
-    flavorText: '「海拉魯古代遺跡的碎裂巨石，隨處放置即可作為阻截首領與魔物的防禦牆。」'
+    flavorText: '「晨露王國古代遺跡的碎裂巨石，隨處放置即可作為阻截首領與魔物的防禦牆。」'
   },
   {
     id: 'trampoline',
@@ -177,7 +177,7 @@ export const ECHO_CATALOG: EchoItem[] = [
     canPress: true,
     isTrampoline: true,
     category: 'utility',
-    description: '彈力充沛的席卡裝置。踩踏時將薩爾達或召喚物朝面對方向彈射 3 格距離，瞬間飛越深淵！',
+    description: '彈力充沛的席卡裝置。踩踏時將艾莉亞或召喚物朝面對方向彈射 3 格距離，瞬間飛越深淵！',
     flavorText: '「席卡族精妙的動能機關，助你輕鬆躍過原本無法跨越的深淵裂縫。」'
   },
   {
@@ -193,7 +193,7 @@ export const ECHO_CATALOG: EchoItem[] = [
     isIceBlock: true,
     category: 'utility',
     description: '寒氣逼人的巨大冰磚。受到攻擊或觸碰時會高速向前滑行，撞翻沿途魔物並可停在遠方壓力開關上！',
-    flavorText: '「海利亞山頂採集的千年玄冰，推動後一路滑行，是觸發遠端機關的神器。」'
+    flavorText: '「星語山頂採集的千年玄冰，推動後一路滑行，是觸發遠端機關的神器。」'
   },
   {
     id: 'decoy_statue',
@@ -208,14 +208,14 @@ export const ECHO_CATALOG: EchoItem[] = [
     isDecoy: true,
     category: 'object',
     description: '極度堅硬的席卡古代誘餌石像。散發強烈能量吸引所有魔物圍攻，並能反彈敵方火球！',
-    flavorText: '「巍峨聳立的古代人造雕像，能為薩爾達分擔致命衝擊並吸引首領注意。」'
+    flavorText: '「巍峨聳立的古代人造雕像，能為艾莉亞分擔致命衝擊並吸引首領注意。」'
   }
 ];
 
 export const LEVELS: LevelData[] = [
   {
     id: 1,
-    title: "第一關：初試托力之杖",
+    title: "第一關：初試星杖",
     subtitle: "深淵架橋與壓力開關",
     desc: "前方有深淵擋路，且機關門緊閉。\n【訣竅】複製床鋪搭過深淵，再用木箱壓住黃色機關開門！",
     hints: [
@@ -269,9 +269,9 @@ export const LEVELS: LevelData[] = [
     ],
     playerStart: { x: 2, y: 5 },
     enemies: [
-      { type: 'dark_zol', x: 560, y: 220, hp: 3, speed: 1.2 },
-      { type: 'dark_zol', x: 580, y: 300, hp: 3, speed: 1.2 },
-      { type: 'dark_moblin', x: 620, y: 260, hp: 5, ranged: true }
+      { type: 'dark_slime', x: 560, y: 220, hp: 3, speed: 1.2 },
+      { type: 'dark_slime', x: 580, y: 300, hp: 3, speed: 1.2 },
+      { type: 'dark_boarguard', x: 620, y: 260, hp: 5, ranged: true }
     ],
     movingPlatforms: [
       {
@@ -296,7 +296,7 @@ export const LEVELS: LevelData[] = [
     hints: [
       "黑影騎士衝撞時，若撞到【炸彈花】會立刻引爆並遭受巨額爆炸傷害！",
       "上側設有左右滑動的【席卡浮台】，站在上面可以安全閃避首領的地面衝撞！",
-      "亦可召喚【巨大岩石】防禦，或趁首領被炸暈時召喚莫布林集中輸出！"
+      "亦可召喚【巨大岩石】防禦，或趁首領被炸暈時召喚野豬兵集中輸出！"
     ],
     map: [
       [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
@@ -359,9 +359,9 @@ export const LEVELS: LevelData[] = [
     ],
     playerStart: { x: 2, y: 5 },
     enemies: [
-      { type: 'dark_keese', x: 280, y: 150, hp: 2, speed: 2.2 },
-      { type: 'dark_keese', x: 440, y: 320, hp: 2, speed: 2.2 },
-      { type: 'dark_moblin', x: 580, y: 220, hp: 5, ranged: true }
+      { type: 'dark_bat', x: 280, y: 150, hp: 2, speed: 2.2 },
+      { type: 'dark_bat', x: 440, y: 320, hp: 2, speed: 2.2 },
+      { type: 'dark_boarguard', x: 580, y: 220, hp: 5, ranged: true }
     ],
     movingPlatforms: [
       {
@@ -391,13 +391,13 @@ export const LEVELS: LevelData[] = [
   },
   {
     id: 5,
-    title: "第五關：虛無終焉·加儂的黑影",
-    subtitle: "海拉魯救贖之戰",
-    desc: "裂縫核心深處，災厄的黑影化為加儂形態降臨！\n【訣竅】利用深淵移動浮板保持靈活位移，放置炸彈花並以投射物觸發，重創魔王！",
+    title: "第五關：虛無終焉·暗影魔君的黑影",
+    subtitle: "晨露王國救贖之戰",
+    desc: "裂縫核心深處，災厄的黑影化為暗影魔君形態降臨！\n【訣竅】利用深淵移動浮板保持靈活位移，放置炸彈花並以投射物觸發，重創魔王！",
     hints: [
-      "放置【炸彈花】並用標槍或劍氣打擊它，能立刻引爆給予加儂 8 點破甲重創！",
+      "放置【炸彈花】並用標槍或劍氣打擊它，能立刻引爆給予暗影魔君 8 點破甲重創！",
       "場地周遭設有防禦巡弋浮台，可站在上面遠距投擲長矛或射出劍氣！",
-      "解鎖【劍士模式】後按 E 變身，揮動大師之劍直接反彈加儂的黑魔彈！"
+      "解鎖【劍士模式】後按 E 變身，揮動曙光之劍直接反彈暗影魔君的黑魔彈！"
     ],
     map: [
       [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
@@ -416,7 +416,7 @@ export const LEVELS: LevelData[] = [
     ],
     playerStart: { x: 2, y: 5 },
     enemies: [
-      { type: 'shadow_ganon', x: 600, y: 240, hp: 35, speed: 1.2, boss: true }
+      { type: 'shadow_lord', x: 600, y: 240, hp: 35, speed: 1.2, boss: true }
     ],
     movingPlatforms: [
       {
@@ -446,13 +446,13 @@ export const LEVELS: LevelData[] = [
   },
   {
     id: 6,
-    title: "自由試煉場：托力聖殿",
+    title: "自由試煉場：露米聖殿",
     subtitle: "沙盒自由模式 · 無拘無束實驗複製與移動平台",
     desc: "神聖的試煉神廟，包含所有地形機關、巡航平台與爆破石壁！\n【訣竅】放置炸彈花並以攻擊觸發，體驗完美的移動平台乘載物理！",
     hints: [
       "深淵上有自動循環巡航的移動平台，踩上去體驗平穩的乘載物理！",
       "召喚炸彈花並以長矛或劍氣打擊，可立即連鎖引爆！",
-      "隨時可在右側三角神力台座完成試煉。"
+      "隨時可在右側三曜之光台座完成試煉。"
     ],
     map: [
       [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
@@ -471,8 +471,8 @@ export const LEVELS: LevelData[] = [
     ],
     playerStart: { x: 2, y: 5 },
     enemies: [
-      { type: 'dark_zol', x: 480, y: 160, hp: 6, speed: 0.8 },
-      { type: 'dark_moblin', x: 560, y: 320, hp: 8, ranged: true }
+      { type: 'dark_slime', x: 480, y: 160, hp: 6, speed: 0.8 },
+      { type: 'dark_boarguard', x: 560, y: 320, hp: 8, ranged: true }
     ],
     movingPlatforms: [
       {

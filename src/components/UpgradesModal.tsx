@@ -36,8 +36,8 @@ export const UpgradesModal: React.FC<UpgradesModalProps> = ({
               <Sparkles className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-lg font-bold font-zelda text-amber-300">托力之殿 · 能力強化系統</h2>
-              <span className="text-[11px] text-slate-400">消耗收集的力量結晶，永久強化薩爾達與托力之杖</span>
+              <h2 className="text-lg font-bold font-aria text-amber-300">露米之殿 · 能力強化系統</h2>
+              <span className="text-[11px] text-slate-400">消耗收集的力量結晶，永久強化艾莉亞與星杖</span>
             </div>
           </div>
           <button
@@ -74,13 +74,13 @@ export const UpgradesModal: React.FC<UpgradesModalProps> = ({
               </div>
               <div>
                 <div className="text-sm font-bold text-slate-100 flex items-center gap-2">
-                  心之容器 (生命上限 +1)
+                  生命之心 (生命上限 +1)
                   <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-rose-300 font-mono">
                     目前: +{upgrades.bonusHearts} 心
                   </span>
                 </div>
                 <div className="text-xs text-slate-400 mt-0.5">
-                  增加薩爾達公主的最大體力，提高冒險容錯率。（最高 +2 顆）
+                  增加艾莉亞公主的最大體力，提高冒險容錯率。（最高 +2 顆）
                 </div>
               </div>
             </div>
@@ -103,7 +103,7 @@ export const UpgradesModal: React.FC<UpgradesModalProps> = ({
             )}
           </div>
 
-          {/* 2. Tri Capacity */}
+          {/* 2. Lumi Capacity */}
           <div className="p-3 bg-slate-950/60 rounded-xl border border-slate-800 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-300 shrink-0">
@@ -111,13 +111,13 @@ export const UpgradesModal: React.FC<UpgradesModalProps> = ({
               </div>
               <div>
                 <div className="text-sm font-bold text-slate-100 flex items-center gap-2">
-                  托力能量擴充 (上限 +1)
+                  露米能量擴充 (上限 +1)
                   <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-amber-300 font-mono">
                     目前: {upgrades.maxTriEnergy} 點
                   </span>
                 </div>
                 <div className="text-xs text-slate-400 mt-0.5">
-                  托力獲得更強大的力量，可同時召喚更多魔物或大型環境物件。（最高 6 點）
+                  露米獲得更強大的力量，可同時召喚更多魔物或大型環境物件。（最高 6 點）
                 </div>
               </div>
             </div>
@@ -156,7 +156,7 @@ export const UpgradesModal: React.FC<UpgradesModalProps> = ({
                   )}
                 </div>
                 <div className="text-xs text-slate-400 mt-0.5">
-                  化身為神聖劍士幽靈，持大師之劍親自近戰斬擊、發射劍氣並反彈敵方投射物！
+                  化身為神聖劍士幽靈，持曙光之劍親自近戰斬擊、發射劍氣並反彈敵方投射物！
                 </div>
               </div>
             </div>
@@ -190,7 +190,7 @@ export const UpgradesModal: React.FC<UpgradesModalProps> = ({
                   飛馬之靴 (移動速度 +25%)
                 </div>
                 <div className="text-xs text-slate-400 mt-0.5">
-                  提升薩爾達跑步速度，更靈巧地躲避魔物衝撞與投擲物。
+                  提升艾莉亞跑步速度，更靈巧地躲避魔物衝撞與投擲物。
                 </div>
               </div>
             </div>
@@ -224,7 +224,7 @@ export const UpgradesModal: React.FC<UpgradesModalProps> = ({
                   魔物統御印記 (魔物增幅)
                 </div>
                 <div className="text-xs text-slate-400 mt-0.5">
-                  友方史萊姆與莫布林血量 +50%，長矛與撞擊傷害 +1！
+                  友方史萊姆與野豬兵血量 +50%，長矛與撞擊傷害 +1！
                 </div>
               </div>
             </div>
@@ -281,7 +281,7 @@ export const UpgradesModal: React.FC<UpgradesModalProps> = ({
             )}
           </div>
 
-          {/* 7. Ancient Sheikah Echo Mastery */}
+          {/* 7. Ancient Ancient Echo Mastery */}
           <div className="p-3 bg-slate-950/60 rounded-xl border border-slate-800 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-lg bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-300 shrink-0">

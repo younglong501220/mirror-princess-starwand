@@ -1,5 +1,5 @@
 /**
- * Web Audio Synthesizer for Zelda: Echoes of Wisdom
+ * Web Audio Synthesizer for Aria: Starwand Tale
  * Features retro/modern procedural sound effects and procedural ambient theme.
  */
 
@@ -141,7 +141,7 @@ class SoundSystem {
           break;
         }
         case 'echo': {
-          // Shimmering Tri Wand arpeggio (C6 -> E6 -> G6 -> B6)
+          // Shimmering Lumi Wand arpeggio (C6 -> E6 -> G6 -> B6)
           const notes = [1046.5, 1318.5, 1567.98, 1975.53];
           notes.forEach((freq, idx) => {
             const osc = this.ctx!.createOscillator();
@@ -233,8 +233,8 @@ class SoundSystem {
         }
 
         case 'secret': {
-          // Classic Zelda mystery solved arpeggio: G, F#, D#, A, G#, E, G#, C
-          const freqs = [783.99, 739.99, 622.25, 440.0, 415.3, 329.63, 415.3, 523.25];
+          // Puzzle solved sparkle (original): G, B, D, G, F#, A, C#, D
+          const freqs = [392.0, 493.88, 587.33, 783.99, 739.99, 880.0, 1108.73, 1174.66];
           freqs.forEach((f, idx) => {
             const osc = this.ctx!.createOscillator();
             const gain = this.ctx!.createGain();
@@ -316,7 +316,7 @@ class SoundSystem {
   }
 
   /**
-   * Procedural relaxing fantasy ambient arpeggio theme (Hyrule Overworld / Fairy theme vibes)
+   * Procedural relaxing fantasy ambient arpeggio theme (Dawndew Overworld / Fairy theme vibes)
    */
   public toggleBgm(): boolean {
     if (this.bgmPlaying) {

@@ -1,5 +1,5 @@
 /**
- * Game Types & Interfaces for Zelda: Echoes of Wisdom
+ * Game Types & Interfaces for Aria: Starwand Tale
  */
 
 export const TILE = {
@@ -8,7 +8,7 @@ export const TILE = {
   CHASM: 2,   // 無底深淵裂縫
   SWITCH: 3,  // 踩踏壓力開關
   DOOR: 4,    // 機關鐵柵門
-  EXIT: 5,    // 裂縫核心 / 三角神力基座
+  EXIT: 5,    // 裂縫核心 / 三曜之光基座
   WATER: 6,   // 淺水區（減速）
   FIRE_TURRET: 7, // 噴火機關石雕
   CRACKED_WALL: 8, // 可破壞裂痕石壁（可用炸彈花炸碎）
@@ -67,7 +67,7 @@ export interface ActiveEcho extends EchoItem {
 
 export interface Enemy {
   id: string;
-  type: 'dark_zol' | 'dark_moblin' | 'dark_keese' | 'boss' | 'shadow_ganon';
+  type: 'dark_slime' | 'dark_boarguard' | 'dark_bat' | 'boss' | 'shadow_lord';
   name: string;
   x: number;
   y: number;
@@ -152,7 +152,7 @@ export interface PlayerUpgrades {
   bonusHearts: number; // Default 0 (3 hearts), can upgrade to +1, +2
   pegasusBoots: boolean; // Faster movement
   echoMastery: boolean; // Buffs allied summons (more HP and +1 dmg)
-  swordfighterUnlocked: boolean; // Enables Link swordfighter mode
+  swordfighterUnlocked: boolean; // Enables Blade Dance mode
   bombMastery?: boolean; // Bomb flowers have +50% blast radius & +4 damage
   advancedEchoesUnlocked?: boolean; // Unlocks Spring Trampoline and Ancient Guardian Decoy
 }
@@ -188,7 +188,7 @@ export interface LevelData {
   map: number[][];
   playerStart: { x: number; y: number };
   enemies: Array<{
-    type: 'dark_zol' | 'dark_moblin' | 'dark_keese' | 'boss' | 'shadow_ganon';
+    type: 'dark_slime' | 'dark_boarguard' | 'dark_bat' | 'boss' | 'shadow_lord';
     x: number;
     y: number;
     hp: number;

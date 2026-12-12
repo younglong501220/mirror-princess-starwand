@@ -39,13 +39,13 @@ export const LevelCompleteModal: React.FC<LevelCompleteModalProps> = ({
           <Trophy className="w-8 h-8 text-amber-300 animate-bounce" />
         </div>
 
-        <h2 className="text-2xl font-bold font-zelda text-amber-300 tracking-wider">
-          {isLastLevel ? '海拉魯全境光復！' : `${level.title} 突破！`}
+        <h2 className="text-2xl font-bold font-aria text-amber-300 tracking-wider">
+          {isLastLevel ? '晨露王國全境光復！' : `${level.title} 突破！`}
         </h2>
         <p className="text-sm text-slate-300 mt-1 max-w-xs">
           {isLastLevel
-            ? '恭喜你！薩爾達公主運用智慧與複製之力，徹底驅逐了虛無裂縫，拯救了林克與整座海拉魯王國！'
-            : '虛無裂縫已被托力之杖撫平，神聖的光芒再次照亮這片大地。'}
+            ? '恭喜你！艾莉亞公主運用智慧與複製之力，徹底驅逐了虛無裂縫，拯救了劍舞與整座晨露王國王國！'
+            : '虛無裂縫已被星杖撫平，神聖的光芒再次照亮這片大地。'}
         </p>
 
         {/* Stats Grid */}
@@ -134,9 +134,9 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({ isOpen, onRetry })
           <ShieldAlert className="w-7 h-7 text-rose-400" />
         </div>
 
-        <h2 className="text-xl font-bold font-zelda text-rose-400">薩爾達公主倒下了...</h2>
+        <h2 className="text-xl font-bold font-aria text-rose-400">艾莉亞公主倒下了...</h2>
         <p className="text-xs text-slate-300 mt-2 mb-5 leading-relaxed">
-          虛無裂縫的暗影能量暫時佔據了上風。但托力的光芒仍在守護著你，重新振作並再次運用智慧解開謎題吧！
+          虛無裂縫的暗影能量暫時佔據了上風。但露米的光芒仍在守護著你，重新振作並再次運用智慧解開謎題吧！
         </p>
 
         <button
@@ -173,7 +173,7 @@ export const LevelSelectModal: React.FC<LevelSelectModalProps> = ({
         <div className="flex items-center justify-between pb-3 border-b border-slate-800">
           <div className="flex items-center gap-2">
             <Trophy className="w-5 h-5 text-amber-400" />
-            <h2 className="text-lg font-bold text-amber-300 font-zelda">關卡選擇</h2>
+            <h2 className="text-lg font-bold text-amber-300 font-aria">關卡選擇</h2>
           </div>
           <button
             onClick={onClose}
@@ -248,7 +248,7 @@ export const EncyclopediaModal: React.FC<EncyclopediaModalProps> = ({
         <div className="flex items-center justify-between pb-3 border-b border-slate-800">
           <div className="flex items-center gap-2">
             <span className="text-xl">📜</span>
-            <h2 className="text-lg font-bold text-amber-300 font-zelda">托力之杖：複製物圖鑑與智慧指南</h2>
+            <h2 className="text-lg font-bold text-amber-300 font-aria">星杖：複製物圖鑑與智慧指南</h2>
           </div>
           <button
             onClick={onClose}
@@ -304,7 +304,7 @@ export const EncyclopediaModal: React.FC<EncyclopediaModalProps> = ({
             <h3 className="text-xs font-bold text-amber-400 tracking-wider">💡 冒險指南與操作訣竅</h3>
             <ul className="list-disc list-inside space-y-1 text-slate-300 leading-relaxed">
               <li><strong className="text-amber-200">深淵搭橋</strong>：老舊床鋪具備寬面跨度，朝紫黑裂縫召喚可架起穩固橋樑。</li>
-              <li><strong className="text-amber-200">托力能量法則</strong>：托力最多提供 4 點力量。召喚超出容量時，最早召喚的複製品會自動消散。</li>
+              <li><strong className="text-amber-200">露米能量法則</strong>：露米最多提供 4 點力量。召喚超出容量時，最早召喚的複製品會自動消散。</li>
               <li><strong className="text-amber-200">首領牽制戰術</strong>：遇到首領蓄力衝撞時，放置木箱或巨石可將其反震暈眩；丟出烤肉可暫時分散魔物注意力。</li>
               <li><strong className="text-amber-200">主動回收</strong>：隨時按下鍵盤 <kbd className="bg-slate-800 px-1.5 py-0.5 rounded text-amber-300">C</kbd> 鍵，可收回最舊的複製品換取能量！</li>
             </ul>

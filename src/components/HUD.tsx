@@ -58,12 +58,12 @@ export const HUD: React.FC<HUDProps> = ({
 
   return (
     <div className="w-full max-w-[800px] mx-auto bg-slate-900 border-x-4 border-b-4 border-amber-400/80 rounded-b-xl shadow-2xl p-3 text-slate-100 flex flex-col gap-2.5">
-      {/* Top Status Bar: Hearts, Tri Energy, Crystals, and Action Buttons */}
+      {/* Top Status Bar: Hearts, Lumi Energy, Crystals, and Action Buttons */}
       <div className="flex flex-wrap items-center justify-between gap-2.5 bg-slate-950/70 p-2.5 rounded-lg border border-slate-800">
-        {/* Left: Zelda Hearts & Tri Gauge & Crystals */}
+        {/* Left: Aria Hearts & Lumi Gauge & Crystals */}
         <div className="flex items-center gap-3 sm:gap-4 flex-wrap">
           {/* Hearts */}
-          <div className="flex items-center gap-1" title="薩爾達公主體力">
+          <div className="flex items-center gap-1" title="艾莉亞公主體力">
             {Array.from({ length: maxHp }).map((_, i) => (
               <span
                 key={i}
@@ -76,10 +76,10 @@ export const HUD: React.FC<HUDProps> = ({
             ))}
           </div>
 
-          {/* Tri Energy Gauge */}
+          {/* Lumi Energy Gauge */}
           <div className="flex items-center gap-1.5 bg-slate-900/90 px-2.5 py-1 rounded-md border border-amber-500/30">
             <span className="text-[11px] font-bold text-amber-400 flex items-center gap-1">
-              <span className="text-amber-300">▲</span> 托力
+              <span className="text-amber-300">✦</span> 露米
             </span>
             <div className="flex items-center gap-1">
               {Array.from({ length: maxTri }).map((_, i) => {
@@ -94,7 +94,7 @@ export const HUD: React.FC<HUDProps> = ({
                         : 'bg-slate-700 opacity-40'
                     }`}
                     style={{
-                      clipPath: 'polygon(50% 0%, 0% 100%, 100% 100%)'
+                      clipPath: 'polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)'
                     }}
                   />
                 );
@@ -108,7 +108,7 @@ export const HUD: React.FC<HUDProps> = ({
           {/* Might Crystals Badge */}
           <button
             onClick={onOpenUpgrades}
-            title="點擊開啟托力能力強化祭壇"
+            title="點擊開啟露米能力強化祭壇"
             className="flex items-center gap-1 px-2.5 py-1 rounded-md bg-sky-950/70 hover:bg-sky-900/80 border border-sky-400/40 text-sky-200 text-xs font-bold transition-all cursor-pointer shadow-sm active:scale-95"
           >
             <span className="text-sm">💎</span>
@@ -124,7 +124,7 @@ export const HUD: React.FC<HUDProps> = ({
           {swordfighterUnlocked && onToggleSwordfighter && (
             <button
               onClick={onToggleSwordfighter}
-              title={isSwordfighter ? '劍士模式生效中！點擊揮劍' : '變身為林克劍士模式 [按 E 鍵]'}
+              title={isSwordfighter ? '劍士模式生效中！點擊揮劍' : '變身為劍舞模式 [按 E 鍵]'}
               className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow ${
                 isSwordfighter
                   ? 'bg-gradient-to-r from-sky-500 to-blue-600 text-white animate-pulse border border-sky-300 shadow-[0_0_15px_#38bdf8]'
@@ -138,7 +138,7 @@ export const HUD: React.FC<HUDProps> = ({
 
           <button
             onClick={onToggleBgm}
-            title={isBgmActive ? '關閉海拉魯背景音樂' : '開啟海拉魯背景音樂'}
+            title={isBgmActive ? '關閉晨露王國背景音樂' : '開啟晨露王國背景音樂'}
             className={`p-1.5 rounded text-xs transition-colors flex items-center gap-1 ${
               isBgmActive
                 ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
@@ -251,7 +251,7 @@ export const HUD: React.FC<HUDProps> = ({
               className="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-300 hover:to-blue-400 text-slate-950 font-black text-xs flex items-center gap-1.5 transition-transform active:scale-95 shadow-lg cursor-pointer"
             >
               <Sword className="w-4 h-4" />
-              大師之劍斬擊！
+              曙光之劍斬擊！
               <kbd className="bg-sky-600 text-sky-100 text-[10px] px-1 rounded ml-1">Space</kbd>
             </button>
           ) : (

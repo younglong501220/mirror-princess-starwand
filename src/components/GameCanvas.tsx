@@ -170,13 +170,13 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       id: `enemy-${idx}-${Date.now()}`,
       type: e.type,
       name:
-        e.type === 'shadow_ganon'
-          ? '加儂的黑影'
+        e.type === 'shadow_lord'
+          ? '暗影魔君的黑影'
           : e.type === 'boss'
           ? '虛無黑影騎士'
-          : e.type === 'dark_moblin'
-          ? '暗影莫布林'
-          : e.type === 'dark_keese'
+          : e.type === 'dark_boarguard'
+          ? '暗影野豬兵'
+          : e.type === 'dark_bat'
           ? '暗影夜蝠'
           : '暗影史萊姆',
       x: e.x,
@@ -312,7 +312,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     const echoItem = selectedEchoRef.current;
     const maxTri = upgradesRef.current.maxTriEnergy;
 
-    // Check Tri Energy limit
+    // Check Lumi Energy limit
     while (getUsedTriEnergy(s.echoes) + echoItem.cost > maxTri && s.echoes.length > 0) {
       const removed = s.echoes.shift()!;
       addParticles(removed.x + removed.w / 2, removed.y + removed.h / 2, '#ffea75', 10, 'spark');
@@ -323,7 +323,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     let sy = s.player.y;
 
     if (echoItem.solid) {
-      // Clear clearance for solid objects so Zelda is not embedded
+      // Clear clearance for solid objects so Aria is not embedded
       if (s.player.dir === 'left') sx = s.player.x - echoItem.w - 8;
       else if (s.player.dir === 'right') sx = s.player.x + s.player.w + 8;
       else if (s.player.dir === 'up') sy = s.player.y - echoItem.h - 8;
@@ -340,7 +340,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     sx = Math.max(TILE_SIZE, Math.min((COLS - 2) * TILE_SIZE - echoItem.w, sx));
     sy = Math.max(TILE_SIZE, Math.min((ROWS - 2) * TILE_SIZE - echoItem.h, sy));
 
-    // Prevent Zelda from being trapped inside solid echo upon spawn
+    // Prevent Aria from being trapped inside solid echo upon spawn
     if (echoItem.solid) {
       const echoBox = { x: sx, y: sy, w: echoItem.w, h: echoItem.h };
       if (
@@ -641,7 +641,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       }
     });
 
-    // 4. Fire Master Sword Beam if at full health!
+    // 4. Fire Dawn Blade Beam if at full health!
     if (s.player.hp >= s.player.maxHp) {
       let bvx = 0;
       let bvy = 0;
@@ -861,7 +861,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       const s = gameStateRef.current;
       if (s.isCompleted || s.isDead) return;
 
-      // 0. Update Level Moving Platforms (Ancient Sheikah Hover Platforms)
+      // 0. Update Level Moving Platforms (Ancient Ancient Hover Platforms)
       s.movingPlatforms.forEach(mp => {
         mp.x += mp.vx;
         mp.y += mp.vy;
@@ -1007,7 +1007,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         }
       }
 
-      // 2. Tri Fairy Companion Smooth Follow
+      // 2. Lumi Fairy Companion Smooth Follow
       const targetTriX = s.player.x + (s.player.dir === 'left' ? 22 : -16);
       const targetTriY = s.player.y - 18;
       s.tri.x += (targetTriX - s.tri.x) * 0.12;
@@ -1042,7 +1042,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         }
       }
 
-      // 4. Exit Portal (Tri-Force Pedestal) Detection
+      // 4. Exit portal (star pedestal) detection
       for (let r = 0; r < ROWS; r++) {
         for (let c = 0; c < COLS; c++) {
           if (s.map[r][c] === TILE.EXIT) {
@@ -1198,7 +1198,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
           });
         }
 
-        // Friendly Zol Slime
+        // Friendly Slime Slime
         if (echo.id === 'zol') {
           let target: Enemy | null = null;
           let minDist = 9999;
@@ -1233,8 +1233,8 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
           }
         }
 
-        // Friendly Moblin
-        if (echo.id === 'moblin') {
+        // Friendly Boarguard
+        if (echo.id === 'boarguard') {
           echo.attackCooldown++;
           let target: Enemy | null = null;
           let minDist = 320;
@@ -1276,7 +1276,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         let targetX = s.player.x;
         let targetY = s.player.y;
 
-        // Enemies target priority: Roasted Meat -> Decoy Statue -> Allied Monsters -> Zelda
+        // Enemies target priority: Roasted Meat -> Decoy Statue -> Allied Monsters -> Aria
         if (roastedMeat) {
           const meatDist = Math.hypot(roastedMeat.x - en.x, roastedMeat.y - en.y);
           if (meatDist < 260) {
@@ -1306,13 +1306,13 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         const angle = Math.atan2(targetY - en.y, targetX - en.x);
         en.dir = Math.cos(angle) > 0 ? 'right' : 'left';
 
-        if (en.type === 'dark_keese') {
+        if (en.type === 'dark_bat') {
           en.x += Math.cos(angle) * en.speed;
           en.y += Math.sin(angle) * en.speed;
         } else if (en.boss) {
           en.chargeTimer = (en.chargeTimer || 0) + 1;
 
-          if (en.type === 'shadow_ganon') {
+          if (en.type === 'shadow_lord') {
             if (en.chargeTimer % 90 === 0) {
               soundManager.play('boss_roar');
               for (let spread = -0.3; spread <= 0.3; spread += 0.3) {
@@ -1774,7 +1774,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
               ctx.fillText('OPEN', x + 4, y + 24);
             }
           } else if (t === TILE.EXIT) {
-            // Tri-Force Sanctum Pedestal
+            // Star sanctum pedestal
             ctx.fillStyle = '#1e293b';
             ctx.fillRect(x, y, TILE_SIZE, TILE_SIZE);
 
@@ -1791,9 +1791,13 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
 
             ctx.fillStyle = '#ffd700';
             ctx.beginPath();
-            ctx.moveTo(x + 20, y + 6);
-            ctx.lineTo(x + 6, y + 33);
-            ctx.lineTo(x + 34, y + 33);
+            for (let k = 0; k < 10; k++) {
+              const ang = -Math.PI / 2 + (k * Math.PI) / 5;
+              const rad = k % 2 === 0 ? 14 : 6;
+              const px = x + 20 + Math.cos(ang) * rad;
+              const py = y + 21 + Math.sin(ang) * rad;
+              if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
             ctx.closePath();
             ctx.fill();
 
@@ -1811,7 +1815,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         }
       }
 
-      // --- 1.5 Draw Level Moving Platforms (Ancient Sheikah Hover Platforms) ---
+      // --- 1.5 Draw Level Moving Platforms (Ancient Ancient Hover Platforms) ---
       s.movingPlatforms.forEach(mp => {
         ctx.save();
 
@@ -1822,7 +1826,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         ctx.fillStyle = thrusterGrad;
         ctx.fillRect(mp.x + 4, mp.y + mp.h, mp.w - 8, 12);
 
-        // Platform base chassis (ancient Sheikah slate metal)
+        // Platform base chassis (ancient Ancient slate metal)
         ctx.fillStyle = '#0f172a';
         ctx.beginPath();
         ctx.roundRect(mp.x, mp.y, mp.w, mp.h, 6);
@@ -1841,7 +1845,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         ctx.roundRect(mp.x + 4, mp.y + 4, mp.w - 8, mp.h - 8, 4);
         ctx.fill();
 
-        // Glowing Sheikah blue tech circuitry lines
+        // Glowing Ancient blue tech circuitry lines
         const pulse = (Math.sin(Date.now() * 0.005) + 1) * 0.5;
         ctx.strokeStyle = `rgba(56, 189, 248, ${0.6 + pulse * 0.4})`;
         ctx.lineWidth = 1.5;
@@ -1961,7 +1965,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
           ctx.bezierCurveTo(echo.x + 14, echo.y + 8, echo.x + 26, echo.y + 20, echo.x + 36, echo.y + 14 + ripple);
           ctx.stroke();
         } else if (echo.isPlatform) {
-          // Sheikah Hover Platform
+          // Ancient Hover Platform
           ctx.fillStyle = '#0f172a';
           ctx.fillRect(echo.x, echo.y, echo.w, echo.h);
 
@@ -1992,7 +1996,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
           ctx.arc(echo.x + echo.w / 2, echo.y + 6, 4, 0, Math.PI * 2);
           ctx.fill();
         } else if (echo.id === 'zol') {
-          // Zol Slime
+          // Slime Slime
           const bounce = Math.sin(echo.animFrame * 0.15) * 3;
           ctx.fillStyle = '#38bdf8';
           ctx.beginPath();
@@ -2010,8 +2014,8 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
           ctx.fillStyle = '#0f172a';
           ctx.fillRect(echo.x + 7, echo.y + 8 + bounce, 3, 4);
           ctx.fillRect(echo.x + 16, echo.y + 8 + bounce, 3, 4);
-        } else if (echo.id === 'moblin') {
-          // Moblin
+        } else if (echo.id === 'boarguard') {
+          // Boarguard
           ctx.fillStyle = '#ea580c';
           ctx.fillRect(echo.x, echo.y, echo.w, echo.h);
 
@@ -2077,7 +2081,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
           ctx.font = 'bold 9px sans-serif';
           ctx.fillText('可碎', echo.x + 8, echo.y + 14);
         } else if (echo.isTrampoline) {
-          // Sheikah Spring Trampoline
+          // Ancient Spring Trampoline
           ctx.fillStyle = '#0f172a';
           ctx.beginPath();
           ctx.roundRect(echo.x, echo.y, echo.w, echo.h, 6);
@@ -2141,7 +2145,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
           ctx.closePath();
           ctx.fill();
 
-          // Glowing Sheikah Eye in forehead
+          // Glowing Ancient Eye in forehead
           ctx.fillStyle = '#38bdf8';
           ctx.beginPath();
           ctx.arc(echo.x + echo.w / 2, echo.y + 18, 5, 0, Math.PI * 2);
@@ -2157,7 +2161,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       s.enemies.forEach(en => {
         ctx.save();
 
-        if (en.type === 'shadow_ganon') {
+        if (en.type === 'shadow_lord') {
           ctx.fillStyle = '#450a0a';
           ctx.fillRect(en.x, en.y, en.w, en.h);
           ctx.strokeStyle = '#dc2626';
@@ -2195,7 +2199,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
           ctx.fillRect(en.x, en.y - 12, en.w, 6);
           ctx.fillStyle = '#ec4899';
           ctx.fillRect(en.x + 1, en.y - 11, (en.hp / en.maxHp) * (en.w - 2), 4);
-        } else if (en.type === 'dark_keese') {
+        } else if (en.type === 'dark_bat') {
           const flap = Math.sin(Date.now() * 0.015) * 8;
           ctx.fillStyle = '#1e1b4b';
           ctx.beginPath();
@@ -2214,7 +2218,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
 
           ctx.fillStyle = '#facc15';
           ctx.fillRect(en.x + en.w / 2 - 2, en.y + en.h / 2 - 2, 4, 4);
-        } else if (en.type === 'dark_zol') {
+        } else if (en.type === 'dark_slime') {
           ctx.fillStyle = '#1e112a';
           ctx.beginPath();
           ctx.arc(en.x + en.w / 2, en.y + en.h / 2, en.w / 2, 0, Math.PI * 2);
@@ -2249,7 +2253,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
           ctx.lineWidth = 2;
           ctx.stroke();
         } else if (p.type === 'sword_beam') {
-          // Blue Master Sword Beam
+          // Blue Dawn Blade Beam
           ctx.fillStyle = '#38bdf8';
           ctx.beginPath();
           ctx.arc(p.x, p.y, 7, 0, Math.PI * 2);
@@ -2273,7 +2277,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         ctx.restore();
       });
 
-      // --- 5. Draw Zelda or Swordfighter Link Form ---
+      // --- 5. Draw Princess Aria or her Blade Dance form ---
       if (s.player.invulnerable % 6 < 3) {
         ctx.save();
         const runBob = s.player.isMoving ? Math.sin(Date.now() * 0.015) * 2 : 0;
@@ -2281,25 +2285,25 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         const zy = s.player.y + runBob;
 
         if (s.player.isSwordfighter) {
-          // Swordfighter Form (Blue Champion Tunic & Master Sword)
+          // Blade Dance form (crimson battle coat & Dawn Blade)
           // Glowing Aura
-          ctx.strokeStyle = 'rgba(56, 189, 248, 0.8)';
+          ctx.strokeStyle = 'rgba(251, 113, 133, 0.8)';
           ctx.lineWidth = 3;
           ctx.beginPath();
           ctx.arc(zx + 13, zy + 13, 17, 0, Math.PI * 2);
           ctx.stroke();
 
-          // Blue Champion Tunic
-          ctx.fillStyle = '#0284c7';
+          // Crimson battle coat
+          ctx.fillStyle = '#b91c1c';
           ctx.beginPath();
           ctx.arc(zx + 13, zy + 13, 13, 0, Math.PI * 2);
           ctx.fill();
 
-          // Link Blonde hair & cap
-          ctx.fillStyle = '#fde047';
+          // Silver hair tied back
+          ctx.fillStyle = '#e2e8f0';
           ctx.fillRect(zx + 7, zy + 6, 12, 6);
 
-          // Master Sword in Hand
+          // Dawn Blade in hand
           ctx.strokeStyle = '#e0f2fe';
           ctx.lineWidth = 3;
           ctx.beginPath();
@@ -2314,7 +2318,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
 
           // Sword slash wave visual
           if (s.player.slashAnim > 0) {
-            ctx.strokeStyle = '#38bdf8';
+            ctx.strokeStyle = '#fb7185';
             ctx.lineWidth = 4;
             ctx.beginPath();
             ctx.arc(
@@ -2327,7 +2331,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
             ctx.stroke();
           }
         } else {
-          // Standard Princess Zelda with Royal Pink Cloak
+          // Princess Aria with a violet starlight cloak
           if (s.player.castAnim > 0) {
             ctx.strokeStyle = `rgba(250, 204, 21, ${s.player.castAnim / 15})`;
             ctx.lineWidth = 3;
@@ -2336,14 +2340,14 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
             ctx.stroke();
           }
 
-          // Royal Pink Cloak
-          ctx.fillStyle = '#db2777';
+          // Violet starlight cloak
+          ctx.fillStyle = '#6d28d9';
           ctx.beginPath();
           ctx.arc(zx + 13, zy + 13, 13, 0, Math.PI * 2);
           ctx.fill();
 
-          // Golden Hair
-          ctx.fillStyle = '#fde047';
+          // Silver hair
+          ctx.fillStyle = '#e2e8f0';
           ctx.fillRect(zx + 7, zy + 6, 12, 6);
 
           // Eyes
@@ -2356,13 +2360,13 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
             ctx.fillRect(zx + 8, zy + 10, 3, 3);
             ctx.fillRect(zx + 15, zy + 10, 3, 3);
           } else {
-            ctx.fillStyle = '#be185d';
+            ctx.fillStyle = '#4c1d95';
             ctx.beginPath();
             ctx.arc(zx + 13, zy + 10, 8, 0, Math.PI * 2);
             ctx.fill();
           }
 
-          // Brooch
+          // Star brooch
           ctx.fillStyle = '#facc15';
           ctx.beginPath();
           ctx.arc(zx + 13, zy + 18, 3, 0, Math.PI * 2);
@@ -2372,7 +2376,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         ctx.restore();
       }
 
-      // --- 6. Draw Tri Fairy Companion ---
+      // --- 6. Draw Lumi the star sprite companion ---
       ctx.save();
       const triFloat = Math.sin(s.tri.pulse) * 3;
       const tx = s.tri.x;
