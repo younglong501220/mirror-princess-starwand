@@ -1,7 +1,0 @@
-{
-  "name": "映影公主：星杖物語 (Mirror Princess: Starwand Tale)",
-  "description": "以艾莉亞公主與星精靈露米為主角的原創網頁動作解謎遊戲：用星杖複製物品與魔物的映影、深淵搭橋、機關解謎，最後挑戰暗影魔君。",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
-
